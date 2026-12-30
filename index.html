@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>學測備戰看板</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">STUDY DASHBOARD</p>
+        <h1>學測備戰看板</h1>
+        <p class="subtitle">一步一步，穩穩地朝目標前進。</p>
+      </div>
+      <div class="date-chip" id="today-date" aria-label="今天日期"></div>
+    </header>
+
+    <section class="countdown-card" aria-labelledby="countdown-title">
+      <div class="countdown-copy">
+        <p class="eyebrow">YOUR BIG DAY</p>
+        <h2 id="countdown-title">學測倒數</h2>
+        <p class="countdown-date">考試日期 ・ 2027 年 1 月 16 日</p>
+      </div>
+      <p class="countdown-number" id="countdown" aria-live="polite">--</p>
+    </section>
+
+    <div class="card-grid">
+      <section class="card todo-card" aria-labelledby="todo-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">MAKE IT COUNT</p>
+            <h2 id="todo-title">今日複習清單</h2>
+          </div>
+          <span class="task-count" id="task-count">0 項待完成</span>
+        </div>
+
+        <form class="todo-form" id="todo-form">
+          <label class="sr-only" for="subject">選擇科目</label>
+          <select id="subject" name="subject">
+            <option value="國文">國文</option>
+            <option value="英文">英文</option>
+            <option value="數學">數學</option>
+            <option value="自然">自然</option>
+            <option value="社會">社會</option>
+          </select>
+          <label class="sr-only" for="task-input">輸入今日讀書目標</label>
+          <input id="task-input" name="task" type="text" maxlength="120" placeholder="今天想完成什麼？" required>
+          <button class="add-button" type="submit" aria-label="新增複習任務">＋ 新增</button>
+        </form>
+
+        <p class="form-message" id="form-message" aria-live="polite"></p>
+        <ul class="task-list" id="task-list" aria-label="今日複習任務"></ul>
+        <p class="empty-state" id="empty-state">還沒有任務，新增一項今天的讀書目標吧。</p>
+      </section>
+
+      <section class="card timer-card" aria-labelledby="timer-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">FOCUS &amp; REST</p>
+            <h2 id="timer-title">番茄鐘</h2>
+          </div>
+          <span class="timer-mode" id="timer-mode">專注時間</span>
+        </div>
+
+        <div class="timer-display" id="timer-display" role="timer" aria-label="剩餘時間 25 分鐘">25:00</div>
+        <p class="timer-hint" id="timer-hint" aria-live="polite">專心讀書 25 分鐘，接著好好休息。</p>
+        <div class="timer-controls">
+          <button class="primary-button" id="start-pause" type="button">開始</button>
+          <button class="secondary-button" id="reset-timer" type="button">重置</button>
+        </div>
+        <p class="timer-note">專注 25 分鐘 ・ 休息 5 分鐘</p>
+      </section>
+    </div>
+
+    <footer class="page-footer">讀書也要記得照顧自己 ☁</footer>
+  </main>
+</body>
+</html>

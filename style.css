@@ -1,0 +1,481 @@
+/* 柔和的色彩與共用版面設定 */
+:root {
+  color-scheme: light;
+  --ink: #26352f;
+  --muted: #78847e;
+  --green: #587d68;
+  --green-dark: #456651;
+  --mint: #eaf1eb;
+  --cream: #f5f7f3;
+  --white: #ffffff;
+  --line: #e8ede8;
+  --shadow: 0 12px 34px rgba(48, 69, 56, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(223, 236, 224, 0.65), transparent 35rem),
+    var(--cream);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(88, 125, 104, 0.3);
+  outline-offset: 2px;
+}
+
+.dashboard {
+  width: min(100% - 40px, 1000px);
+  margin: 0 auto;
+  padding: 54px 0 28px;
+}
+
+.page-header,
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.date-chip,
+.task-count,
+.timer-mode {
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.date-chip {
+  padding: 10px 15px;
+  white-space: nowrap;
+}
+
+.countdown-card {
+  display: flex;
+  min-height: 196px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 30px 42px;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #e8f0e8 0%, #f0f4ed 55%, #e1ece3 100%);
+}
+
+.countdown-card h2,
+.card h2 {
+  margin-bottom: 8px;
+  font-size: 1.24rem;
+}
+
+.countdown-date,
+.timer-note {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.countdown-number {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--green-dark);
+  font-size: clamp(3.2rem, 9vw, 5.3rem);
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.countdown-number span {
+  margin-left: 9px;
+  font-size: 1.05rem;
+  font-weight: 550;
+  letter-spacing: 0.03em;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.9fr);
+  gap: 22px;
+}
+
+.card {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid rgba(232, 237, 232, 0.85);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.card-heading {
+  align-items: flex-start;
+  margin-bottom: 23px;
+}
+
+.card-heading .eyebrow {
+  margin-bottom: 7px;
+}
+
+.task-count,
+.timer-mode {
+  padding: 8px 11px;
+  background: var(--mint);
+  color: var(--green-dark);
+  white-space: nowrap;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.todo-form input,
+.todo-form select {
+  min-width: 0;
+  height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fcfdfb;
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+
+.todo-form input::placeholder {
+  color: #a4ada7;
+}
+
+.add-button,
+.primary-button,
+.secondary-button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.add-button,
+.primary-button {
+  background: var(--green);
+  color: var(--white);
+}
+
+.add-button {
+  padding: 0 14px;
+}
+
+.add-button:hover,
+.primary-button:hover {
+  background: var(--green-dark);
+}
+
+.add-button:active,
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(1px);
+}
+
+.form-message {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: #a34a3d;
+  font-size: 0.78rem;
+}
+
+.task-list {
+  display: grid;
+  gap: 9px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.task-toggle {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.task-check {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1.5px solid #cbd6cc;
+  border-radius: 6px;
+  color: var(--white);
+  font-size: 0.75rem;
+}
+
+.task-item.is-complete .task-check {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.task-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+}
+
+.task-subject {
+  display: inline-block;
+  margin-right: 7px;
+  color: var(--green);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.task-item.is-complete .task-copy {
+  color: #a2aaa4;
+  text-decoration: line-through;
+}
+
+.delete-button {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #929d95;
+  font-size: 0.76rem;
+}
+
+.delete-button:hover {
+  background: #fbefed;
+  color: #a34a3d;
+}
+
+.empty-state {
+  margin: 2px 0 0;
+  color: #98a29a;
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+.timer-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.timer-display {
+  margin: 13px 0 5px;
+  color: var(--green-dark);
+  font-size: clamp(3.2rem, 7vw, 4.3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.timer-hint {
+  min-height: 40px;
+  margin: 4px 0 17px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.primary-button,
+.secondary-button {
+  min-width: 100px;
+  padding: 0 18px;
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  background: #f8faf7;
+  color: var(--ink);
+}
+
+.secondary-button:hover {
+  background: var(--mint);
+}
+
+.timer-note {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.page-footer {
+  padding: 28px 0 0;
+  color: #99a39b;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    width: min(100% - 28px, 500px);
+    padding-top: 32px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .date-chip {
+    margin-top: 4px;
+    padding: 8px 10px;
+    font-size: 0.7rem;
+  }
+
+  .countdown-card {
+    min-height: 160px;
+    padding: 24px;
+  }
+
+  .countdown-number span {
+    display: block;
+    margin: 7px 0 0;
+    font-size: 0.9rem;
+    text-align: right;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 23px 20px;
+  }
+
+  .timer-card {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard {
+    width: min(100% - 24px, 500px);
+  }
+
+  .page-header {
+    gap: 10px;
+  }
+
+  .subtitle {
+    font-size: 0.82rem;
+  }
+
+  .date-chip {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .countdown-card {
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .countdown-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .countdown-date {
+    font-size: 0.72rem;
+  }
+
+  .todo-form {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  .add-button {
+    grid-column: 1 / -1;
+  }
+}

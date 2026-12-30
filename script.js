@@ -40,7 +40,6 @@ const taskCount = document.querySelector("#task-count");
 const emptyState = document.querySelector("#empty-state");
 const formMessage = document.querySelector("#form-message");
 let tasks = [];
-let storageAvailable = true;
 
 function loadTasks() {
   try {
@@ -63,7 +62,6 @@ function loadTasks() {
   } catch (error) {
     console.error("無法讀取已儲存的任務：", error);
     formMessage.textContent = "無法讀取儲存的清單，請確認瀏覽器儲存空間。";
-    storageAvailable = false;
     return [];
   }
 }
@@ -71,11 +69,9 @@ function loadTasks() {
 function saveTasks() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(tasks));
-    storageAvailable = true;
     formMessage.textContent = "";
   } catch (error) {
     console.error("無法儲存任務：", error);
-    storageAvailable = false;
     formMessage.textContent = "儲存失敗，請確認瀏覽器是否允許使用 localStorage。";
   }
 }
